@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Face Emotion Detector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* Minimal internal CSS for pleasant layout (no external CSS) */
+    body { font-family: Arial, Helvetica, sans-serif; margin: 24px; }
+    .container { max-width: 720px; margin: 0 auto; }
+    label { display:block; margin-top:12px; font-weight:600; }
+    input[type="text"], input[type="email"], textarea { width:100%; padding:8px; box-sizing:border-box; margin-top:6px; }
+    input[type="file"] { margin-top:6px; }
+    .btn { margin-top:12px; padding:10px 18px; border:none; border-radius:6px; cursor:pointer; background:#1976d2; color:white; font-weight:600; }
+    .result { margin-top:20px; padding:12px; border-radius:8px; background:#f4f6fb; }
+    .img-preview { margin-top:12px; max-width:240px; border-radius:6px; border:1px solid #ddd; }
+    .small { font-size:0.9rem; color:#555; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Face Emotion Detector</h1>
+    <p class="small">Fill in your details and upload a clear photo of your face (frontal works best).</p>
+
+    <form method="POST" enctype="multipart/form-data" action="/">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" placeholder="Your name" required />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required />
+
+      <label for="extra_info">Extra info (optional)</label>
+      <textarea id="extra_info" name="extra_info" rows="2" placeholder="Any project or class info..."></textarea>
+
+      <label for="photo">Upload photo</label>
+      <input id="photo" name="photo" type="file" accept="image/*" required />
+
+      <button class="btn" type="submit">Detect Emotion</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+      <h3>Result</h3>
+      <p><strong>Emotion:</strong> {{ result.label }} (confidence: {{ result.confidence }})</p>
+      <p>{{ result.message }}</p>
+      <div>
+        <strong>Uploaded image:</strong><br/>
+        <img class="img-preview" src="{{ url_for('static', filename='uploads/' ~ result.filename) }}" alt="uploaded image"
+             onerror="this.style.display='none'"/>
+      </div>
+    </div>
+    {% endif %}
+
+    <hr style="margin-top:28px"/>
+
+    <p class="small">Developer note: model file should be at <code>face_emotionModel.h5</code>. If the model isn't found the app will return an "unknown" result until you train & place the file there.</p>
+  </div>
+</body>
+</html>
